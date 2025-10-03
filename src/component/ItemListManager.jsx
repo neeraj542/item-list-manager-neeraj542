@@ -13,17 +13,13 @@ function ItemListManager() {
         const authCode = params.get('code');
 
         if (authCode) {
-            console.log("Auth Code Retrieved from URL:", authCode);
-
-            // Step 1: Exchange auth code for short-lived token
-            console.log ("Backend URL:", import.meta.env.VITE_BACKEND_URL);
-            axios
+             axios
                 .get(`${import.meta.env.VITE_BACKEND_URL}/api/exchange-token`, {
                     params: { code: authCode },
                 })
-                .then((response) => {
-                    console.log("Short-Lived Token Response:", response.data);
 
+                .then((response) => {
+                    
                     const shortLivedToken = response.data.access_token;
 
                     // Step 2: Exchange short-lived token for long-lived token and Lambda response
@@ -49,9 +45,7 @@ function ItemListManager() {
                 });
         }
     }, []);
-    useEffect(() => {
-        console.log("Lambda Response:", lambdaResponse);
-    }, [lambdaResponse]);
+    
 
     const handleInputChange = (event) => {
         setNewItem(event.target.value);
@@ -65,35 +59,48 @@ function ItemListManager() {
     };
 
     return (
-        <div className="container">
-            <div className="center-container">
+         <div className="container">
+            <header className="header">
                 <h1>Item List Manager</h1>
+                <p className="subtitle">Manage your items easily and securely</p>
+            </header>
+
+            <section className="input-section">
                 <div className="input-container">
                     <input
                         type="text"
-                        placeholder="Enter item"
+                        placeholder="Enter an item..."
                         value={newItem}
                         onChange={handleInputChange}
                     />
-                    <button onClick={handleAddItem}>Add Item</button>
+                    <button onClick={handleAddItem}>Add</button>
                 </div>
-            </div>
-            <ul>
-                {items.map((item, index) => (
-                    <li key={index}>{item}</li>
-                ))}
-            </ul>
+            </section>
+
+            <section className="list-section">
+                <h2>Your Items</h2>
+                {items.length > 0 ? (
+                    <ul>
+                        {items.map((item, index) => (
+                            <li key={index}>{item}</li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="empty-state">No items yet. Add one above </p>
+                )}
+            </section>
+
             {accessToken && (
-                <div className="response-box">
-                    <p>
-                        <b>Access Token:</b> {accessToken}
-                    </p>
+                <section className="response-box">
+                    <h2>Auth Details</h2>
+                    <p><b>Access Token:</b> {accessToken}</p>
                     {lambdaResponse && (
-                        <p>
-                            <b>Lambda Response:</b> {JSON.stringify(lambdaResponse)}
-                        </p>
+                        <div>
+                            <b>Lambda Response:</b>
+                            <pre>{JSON.stringify(lambdaResponse, null, 2)}</pre>
+                        </div>
                     )}
-                </div>
+                </section>
             )}
         </div>
     );

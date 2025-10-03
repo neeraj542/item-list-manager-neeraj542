@@ -1,75 +1,116 @@
-.container {
-  max-width: 400px;
-  max-width: 400px;
-  margin: 0 auto;
-  padding: 20px;
-  background-color: #f0f0f0;
-  border-radius: 5px;
-  background-color: #f0f0f0;
-  border-radius: 5px;
+/* Page background with gradient */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a, #0ea5e9, #22c55e);
+  font-family: 'Inter', sans-serif;
+  color: #fff;
 }
 
-.center-container {
+/* Frosted glass container */
+.container {
+  width: 90%;
+  max-width: 700px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
   text-align: center;
 }
 
+/* Header with hover effect */
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ea0606, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.3s ease;
+}
+.header h1:hover {
+  transform: scale(1.05);
+}
+.subtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 20px;
+}
+
+/* Input section */
 .input-container {
   display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 20px;
 }
-
-input {
-  flex-grow: 1;
-  padding: 10px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 3px;
+.input-container input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1rem;
 }
-
-button {
-  padding: 10px 15px;
-  margin-left: 5px;
-  padding: 10px 15px;
-  margin-left: 5px;
-  background-color: #4CAF50;
+.input-container input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.input-container button {
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #22c55e, #0ea5e9);
   color: white;
   border: none;
-  border-radius: 3px;
-  border-radius: 3px;
+  border-radius: 10px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.2s ease;
+}
+.input-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
 }
 
+/* Items list */
+.list-section h2 {
+  margin-bottom: 10px;
+}
 ul {
-  list-style-type: disc; /* Add bullets to the list */
-  list-style-type: disc; /* Add bullets to the list */
-  padding-left: 20px;
+  list-style: none;
+  padding: 0;
 }
-
 li {
-  margin-bottom: 5px;
-  margin-bottom: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background 0.3s, transform 0.2s;
+}
+li:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.02);
 }
 
+/* Response box */
 .response-box {
-  border: 1px solid #ccc;
-  padding: 15px;
-  border: 1px solid #ccc;
-  padding: 15px;
-  margin-top: 20px;
-  background-color: #f9f9f9;
-  border-radius: 5px;
-  word-wrap: break-word; /* Ensures long words break to the next line */
-  max-width: 100%; /* Ensures the box does not exceed the container width */
-  box-sizing: border-box; /* Ensures padding and border are included in element's total width */
-  overflow-wrap: break-word; /* Additional support for breaking long words */
-  white-space: pre-wrap; /* Maintains whitespace and ensures wrapping */
-  word-break: break-word; /* Ensures token breaks to next line */
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  text-align: left;
 }
-
-.response-box p {
-  overflow-wrap: break-word; /* Ensures text wrapping */
-  text-overflow: ellipsis; /* Add ellipsis when text overflows */
-  white-space: normal; /* Allows text to wrap correctly */
+.response-box h2 {
+  margin-bottom: 10px;
+}
+.response-box pre {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px;
+  border-radius: 6px;
+  color: #0f0;
+  font-size: 0.9rem;
 }
